@@ -1,0 +1,52 @@
+[workspace]
+members = ["cyclique_macro"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+authors = ["F.X.P. <litran39@hotmail.com>"]
+license = "MIT"
+
+[workspace.dependencies]
+cyclique_macro = { path = "cyclique_macro" }
+assert_float_eq = "1.2.0"
+num-traits = { version = "0.2.19", default-features = false }
+serde = "1.0.229"
+serde_json = "1.0.154"
+rkyv = "0.8.18"
+proc-macro2 = "1.0.107"
+paste = "1.0.15"
+syn = "3.0.3"
+quote = "1.0.47"
+enum-ordinalize = "4.4.2"
+derive_more = { git = "https://github.com/vanleefxp/derive-more_fork.git", rev = "03353228faf876d16471deb4c5a2b4a8eacda773", features = ["full"] }
+
+[package]
+name = "cyclique"
+description = "Integer types modulo a compile-time divisor."
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+readme = "README.md"
+
+[dependencies]
+cyclique_macro.workspace = true
+num-traits = { workspace = true, optional = true }
+serde = { workspace = true, optional = true, default-features = false }
+rkyv = { workspace = true, optional = true, default-features = false }
+
+[dev-dependencies]
+assert_float_eq.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+rkyv.workspace = true
+num-traits.workspace = true
+
+[features]
+default = ["std", "num"]
+num = ["dep:num-traits"]
+serde = ["dep:serde"]
+std = []
+rkyv = ["dep:rkyv"]
